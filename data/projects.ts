@@ -9,6 +9,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     shortDescription:
       "A deep learning model that detects tuberculosis from chest X-rays. Independently validated by a practising radiologist. Detection on the target population improved from 1-in-5 to 4-in-5 cases after retraining on a locally-sourced clinical dataset.",
+    kind: "Medical imaging AI",
     meta: "2025 · Machine Learning, Web Development",
     description:
       "An AI-powered tool that assists in the early detection of tuberculosis (TB) from chest X-ray images. It uses deep learning to classify scans as TB-positive or negative, improving diagnostic support and accessibility, while also ensuring model interpretability and real-world applicability by addressing challenges such as dataset variability and clinical integration.",
@@ -25,6 +26,7 @@ export const PROJECTS: Project[] = [
     date: "Sep 2026",
     shortDescription:
       "A personal AI agent that hunts for Nigeria-friendly remote roles over 6 separate job boards, filtering for genuine eligibility, and scoring each posting against my CV with an LLM.",
+    kind: "Job-matching AI agent",
     meta: "2026 · AI Agents, Automation",
     description: [
       {
@@ -67,6 +69,7 @@ export const PROJECTS: Project[] = [
     date: "Jul 2026 – Present",
     // Draft — no short text was supplied for this one; tweak freely.
     shortDescription: "A full-stack e-commerce store with Paystack checkout and an admin dashboard, serving 200+ customers.",
+    kind: "E-commerce store",
     meta: "2026 · Full-Stack Development, E-Commerce",
     description:
       "A full-stack e-commerce store for a registered pasta venture serving 200+ customers, featuring online ordering, Paystack payment integration, WhatsApp checkout, and Cloudinary-powered product galleries, backed by a Django REST API with an admin dashboard for managing products and orders.",
@@ -88,6 +91,7 @@ export const PROJECTS: Project[] = [
     date: "Sep 2026",
     shortDescription:
       "An AI voice agent that answers customer support calls for a payments company",
+    kind: "Voice AI support agent",
     meta: "2026 · AI Agents, Voice AI",
     description: [
       {
@@ -134,6 +138,7 @@ export const PROJECTS: Project[] = [
     date: "Aug 2026",
     shortDescription:
       "Describe your ideal customer in plain English and get back qualified leads with cold emails ready to send.",
+    kind: "Lead research agent",
     meta: "2026 · AI Agents, Automation",
     description:
       "Scraping Bird is an AI lead research and outreach agent built with the Claude Agent SDK. Given a plain-English objective, it refines a target customer profile, discovers real companies via Apify, reads their public websites with Firecrawl, judges fit against the criteria with evidence-backed reasoning, and drafts a 3-step cold email sequence plus a LinkedIn message, all logged to Supabase for human review. It never finds, validates, or sends anything itself, every output is a draft waiting for a person to approve.",
@@ -155,6 +160,7 @@ export const PROJECTS: Project[] = [
     date: "Aug 2026",
     shortDescription:
       "An AI content publisher that turns a raw idea into reviewed, platform-ready content (X, LinkedIn, e.t.c)",
+    kind: "AI content pipeline",
     meta: "2026 · AI Agents, Automation",
     description: [
       {
@@ -195,6 +201,7 @@ export const PROJECTS: Project[] = [
     title: "Proposally AI",
     date: "Aug 2026",
     shortDescription: "An AI business proposal generator; upload docs, paste meeting notes, or speak.",
+    kind: "AI proposal generator",
     meta: "2026 · Full-Stack Development, AI Agents",
     description:
       "An internal tool that turns discovery call notes, voice notes, and/or any uploaded docs into a business proposal, then keeps a human in control the whole way: intake, AI drafting, per-section regeneration, a separate reviewer's approval, and client delivery, with every step logged. Claude writes prose, but never commitments such as price, scope, and timeline. They are copied verbatim from the intake form, and the app programmatically verifies they appear unmodified in the model's output rather than trusting the prompt.\n\nSonnet 5 drafts the initial proposal; Haiku 4.5 handles fast per-section regeneration.",
@@ -213,6 +220,7 @@ export const PROJECTS: Project[] = [
     date: "Jul 2026",
     shortDescription:
       "A dashboard that pulls sales, project & hiring data from three separate systems daily and uses AI to explain what changed, replacing manual report creation.",
+    kind: "AI reporting dashboard",
     meta: "2026 · Automation, AI Agents",
     description: [
       {
@@ -247,6 +255,7 @@ export const PROJECTS: Project[] = [
     date: "Jul 2026",
     shortDescription:
       "A full-stack rental platform with voice search; describe what you want and it filters the listings.",
+    kind: "Rental marketplace",
     meta: "2026 · Full-Stack Development",
     description:
       "A full-stack rental platform for flexible-length stays in Nigeria. Landlords create, edit, publish, and manage listings with photo uploads; guests browse and search including a voice-search flow that parses natural speech into location/bedroom/price filters — view listings on an interactive map, save favorites, and contact landlords directly via WhatsApp. Built with a FastAPI/PostgreSQL backend (Supabase for auth, storage, and the database) and a React/TypeScript frontend, with a Redis caching layer added to cut cross-region query latency and role-based access control enforced end-to-end for landlord-owned data.",
@@ -263,6 +272,7 @@ export const PROJECTS: Project[] = [
     date: "Dec 2025 – Present",
     shortDescription:
       "Healthcare management system to keep patients, doctors, labs, and admin on the same page across a whole hospital.",
+    kind: "Healthcare platform",
     meta: "2025 · Full-Stack Development",
     description:
       "CityCare is a healthcare management system (HMS) designed to digitize and streamline clinical workflows across four user roles: Patients, Clinicians, Lab Technicians, and Administrators. It solves the coordination problem between appointment scheduling, clinical encounters, lab order processing, result verification, billing, and administrative oversight — all within a single platform.",
@@ -279,6 +289,7 @@ export const PROJECTS: Project[] = [
     date: "2025",
     shortDescription:
       "HR management platform. Built frontend components on a team, working in an existing codebase with PR-based code review.",
+    kind: "HR platform",
     meta: "2025 · Frontend Development",
     description:
       "247HR is an all-in-one HR management platform that streamlines and automates the entire employee lifecycle from recruitment to payroll and analytics.",

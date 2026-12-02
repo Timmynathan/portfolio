@@ -33,5 +33,19 @@ export function mergeContent(rows: { key: string; data: unknown }[]): SiteConten
         : { ...DEFAULT_CONTENT[key], ...row.data };
     }
   }
-  return content;
+  return { ...content, projects: withDefaultKinds(content.projects) };
+}
+
+/**
+ * Projects saved in the admin before the "What it is" field existed have no `kind`; give them the
+ * one written in code for the same project id. A kind set in the admin always wins.
+ */
+function withDefaultKinds(projects: SiteContent["projects"]): SiteContent["projects"] {
+  const defaults = new Map(DEFAULT_CONTENT.projects.items.map((project) => [project.id, project.kind]));
+  return {
+    ...projects,
+    items: projects.items.map((project) =>
+      project.kind || !defaults.get(project.id) ? project : { ...project, kind: defaults.get(project.id) }
+    ),
+  };
 }
