@@ -619,16 +619,59 @@ main section, section { padding: 6rem 0; }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.4rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
+    .projects-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 760px) {
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 520px) {
     .projects-grid { grid-template-columns: 1fr; }
+}
+
+/* Grid cards: small and uniform — image, title, three lines of text, a hairline, then "date · tech". */
+.project-card.project-card-compact {
+    align-self: stretch;
+    border: none;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.07);
+}
+
+.project-card.project-card-compact:hover {
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.12);
+    transform: translateY(-6px);
+}
+
+.project-card-compact .project-image-frame { aspect-ratio: 16 / 10; }
+
+.project-card-compact .project-content { padding: 1rem 1.1rem 1.05rem; }
+
+.project-card-compact .project-title { font-size: 0.98rem; margin-bottom: 0.35rem; }
+
+.project-card-compact .project-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+}
+
+.project-meta {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Headline project: the same card, laid out wide (image beside text) above the tabs.
