@@ -669,9 +669,6 @@ main section, section { padding: 6rem 0; }
     font-size: 0.68rem;
     line-height: 1.4;
     color: var(--color-text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 /* Headline project: the same card, laid out wide (image beside text) above the tabs.
@@ -941,14 +938,6 @@ main section, section { padding: 6rem 0; }
     font-size: 0.78rem;
     margin-top: 0.65rem;
     opacity: 0.65;
-}
-
-.project-meta {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    margin-top: 1rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--color-border);
 }
 
 .project-badge-secondary { opacity: 0.7; }
