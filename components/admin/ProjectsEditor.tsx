@@ -248,6 +248,12 @@ function ProjectForm({
         </Field>
         <TextInput label="Date" value={project.date ?? ""} onChange={(v) => onChange(withOptional(project, "date", v))} hint="Shown as typed, e.g. Aug 2026 or Jul 2026 – Present" />
       </div>
+      <TextInput
+        label="What it is"
+        value={project.kind ?? ""}
+        onChange={(v) => onChange(withOptional(project, "kind", v))}
+        hint={`Shown on the card after the year, e.g. "Multimodal RAG" or "Voice AI agent".`}
+      />
       {placement === FEATURED && <p className="adm-hint">Only one project can be featured; choosing this moves the current one to “Hidden”.</p>}
 
       <TextArea label="Card description" rows={3} value={project.shortDescription ?? ""} onChange={(v) => onChange(withOptional(project, "shortDescription", v))} hint="The short text on the project card." />

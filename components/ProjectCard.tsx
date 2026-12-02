@@ -1,8 +1,15 @@
 import Image from "next/image";
 import type { Project } from "@/types";
-import { TechTag } from "@/components/TechTag";
 import { RichText } from "@/components/RichText";
 import { GithubIcon, GlobeIcon, PlayIcon } from "@/components/icons";
+
+/** The card's small line: the year and what the project is, e.g. "2026 · Multimodal RAG". */
+function cardLabel(project: Project): string {
+  // Year only: "Aug 2026" → "2026", "Jul 2026 – Present" → "2026 – Present".
+  const year = project.date?.replace(/\b[A-Za-z]+\.?\s+(?=\d{4})/g, "");
+  const kind = project.kind ?? project.meta?.split("·")[1]?.trim();
+  return [year, kind].filter(Boolean).join(" · ");
+}
 
 export function ProjectCard({
   project,
@@ -13,10 +20,11 @@ export function ProjectCard({
 }) {
   const description = project.shortDescription ?? (Array.isArray(project.description) ? project.description[0]?.body ?? "" : project.description);
 
-  // Grid cards stay small: image, title, a few lines of text and a "date · tech" line.
-  // Tags and links live in the detail view the card opens.
+  const label = cardLabel(project);
+
+  // Grid cards stay small: image, title, a few lines of text and the year · kind line.
+  // Tech tags and links live in the detail view the card opens.
   if (!project.featured) {
-    const meta = [project.date, project.techStack.slice(0, 2).join(", ")].filter(Boolean).join(" · ");
     return (
       <article
         className={["project-card", "project-card-compact", project.secondary ? "project-card-secondary" : ""].filter(Boolean).join(" ")}
@@ -47,7 +55,7 @@ export function ProjectCard({
           <p className="project-description">
             <RichText text={description} links={false} />
           </p>
-          {meta && <p className="project-meta">{meta}</p>}
+          {label && <p className="project-meta">{label}</p>}
         </div>
       </article>
     );
@@ -88,15 +96,10 @@ export function ProjectCard({
           </div>
         )}
         <h3 className="project-title">{project.title}</h3>
-        {project.date && <p className="project-date">{project.date}</p>}
+        {label && <p className="project-date">{label}</p>}
         <p className="project-description">
           <RichText text={description} links={false} />
         </p>
-        <div className="tech-stack">
-          {project.techStack.map((t) => (
-            <TechTag key={t} label={t} />
-          ))}
-        </div>
         <div className="project-links" onClick={(e) => e.stopPropagation()}>
           {project.videoUrl && (
             <a href={project.videoUrl} target="_blank" rel="noopener noreferrer" className="project-link">

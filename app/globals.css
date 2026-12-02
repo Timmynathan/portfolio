@@ -635,7 +635,7 @@ main section, section { padding: 6rem 0; }
     .projects-grid { grid-template-columns: 1fr; }
 }
 
-/* Grid cards: small and uniform — image, title, three lines of text, a hairline, then "date · tech". */
+/* Grid cards: small and uniform — image, title, three lines of text, a hairline, then the year. */
 .project-card.project-card-compact {
     align-self: stretch;
     border: none;
