@@ -9,6 +9,9 @@ export interface Project {
   /** Plain paragraph, or headed sections for a longer write-up (rendered with subheadings). */
   description: string | ProjectDescriptionSection[];
   shortDescription?: string;
+  /** What the project is, e.g. "Multimodal RAG" or "Voice AI agent". Shown on the card after the year. */
+  kind?: string;
+  /** Older "2026 · AI Agents, Voice AI" line; its part after the dot is the fallback for `kind`. */
   meta?: string;
   /** When it was built, e.g. "Aug 2026" or "Jul 2026 – Present". */
   date?: string;
