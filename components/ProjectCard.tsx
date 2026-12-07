@@ -38,7 +38,7 @@ export function ProjectCard({
               src={project.image}
               alt={`${project.title} preview`}
               fill
-              sizes={`(max-width: 520px) ${Math.round(100 * zoom)}vw, (max-width: 760px) ${Math.round(50 * zoom)}vw, ${Math.round(380 * zoom)}px`}
+              sizes={`(max-width: 520px) ${Math.round(100 * zoom)}vw, (max-width: 980px) ${Math.round(50 * zoom)}vw, ${Math.round(440 * zoom)}px`}
               quality={90}
               style={{
                 objectFit: project.imageFit ?? "cover",
