@@ -57,6 +57,30 @@ export function ProjectDetailModal({
         <div className="project-detail-body">
           <h3 className="project-detail-title">{project.title}</h3>
           {project.date && <p className="project-date">{project.date}</p>}
+
+          {/* Links first, so someone scanning can jump straight to the site or code. */}
+          <div className="project-links project-detail-links">
+            {project.href && (
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className="project-link">
+                <GlobeIcon />
+                {project.linkLabel}
+              </a>
+            )}
+            {project.videoUrl && (
+              <a href={project.videoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
+                <PlayIcon />
+                {project.videoLabel ?? "Watch Demo"}
+              </a>
+            )}
+            {project.repos?.map((repo) => (
+              <a key={repo.href} href={repo.href} target="_blank" rel="noopener noreferrer" className="project-link">
+                <GithubIcon />
+                {repo.label}
+              </a>
+            ))}
+          </div>
+          {project.note && <p className="project-note">{project.note}</p>}
+
           {hasStory ? (
             <>
               {project.motivation && (
@@ -97,28 +121,6 @@ export function ProjectDetailModal({
             ))}
           </div>
 
-          <div className="project-links">
-            {project.videoUrl && (
-              <a href={project.videoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-                <PlayIcon />
-                {project.videoLabel ?? "Watch Demo"}
-              </a>
-            )}
-            {project.href && (
-              <a href={project.href} target="_blank" rel="noopener noreferrer" className="project-link">
-                <GlobeIcon />
-                {project.linkLabel}
-              </a>
-            )}
-            {project.repos?.map((repo) => (
-              <a key={repo.href} href={repo.href} target="_blank" rel="noopener noreferrer" className="project-link">
-                <GithubIcon />
-                {repo.label}
-              </a>
-            ))}
-          </div>
-
-          {project.note && <p className="project-note">{project.note}</p>}
         </div>
       </div>
     </div>

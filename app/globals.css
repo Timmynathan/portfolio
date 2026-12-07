@@ -619,12 +619,8 @@ main section, section { padding: 6rem 0; }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-}
-
-@media (max-width: 1000px) {
-    .projects-grid { grid-template-columns: repeat(3, 1fr); }
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
 }
 
 @media (max-width: 760px) {
@@ -1827,6 +1823,11 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 .project-detail-body .project-link svg { width: 13px; height: 13px; }
 
 .project-detail-body .project-date { margin: -0.6rem 0 0.9rem; font-size: 0.78rem; }
+
+/* Website / Source buttons sit right under the title in the expanded view. */
+.project-detail-links { margin: 0 0 1.4rem; }
+.project-detail-links:empty { display: none; }
+.project-detail-links + .project-note { margin: -0.8rem 0 1.4rem; }
 
 .project-detail-title {
     font-size: 1.3rem;
