@@ -9,6 +9,8 @@ const supabaseIsLocal = supabaseHost ? ["localhost", "127.0.0.1"].includes(supab
 
 const nextConfig: NextConfig = {
   images: {
+    // Screenshots are mostly small text, which the default quality (75) smears; project images ask for 90.
+    qualities: [75, 90],
     dangerouslyAllowLocalIP: supabaseIsLocal,
     remotePatterns: supabaseHost
       ? [

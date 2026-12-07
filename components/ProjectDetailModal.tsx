@@ -35,7 +35,8 @@ export function ProjectDetailModal({
               alt={`${project.title} preview`}
               width={project.detailImage.width}
               height={project.detailImage.height}
-              sizes="(max-width: 640px) 100vw, 640px"
+              sizes="(max-width: 640px) 100vw, 600px"
+              quality={90}
               style={{ display: "block", width: "100%", height: "auto" }}
             />
           </div>
@@ -45,7 +46,8 @@ export function ProjectDetailModal({
               src={project.image}
               alt={`${project.title} preview`}
               fill
-              sizes="(max-width: 640px) 100vw, 640px"
+              sizes="(max-width: 640px) 100vw, 600px"
+              quality={90}
               style={{
                 objectFit: project.imageFit ?? "cover",
                 objectPosition: project.imagePosition ?? "top",
