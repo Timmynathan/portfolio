@@ -608,7 +608,7 @@ main section, section { padding: 6rem 0; }
    Projects
    -------------------------------------------------------------------------- */
 .projects { background: var(--color-bg); }
-.projects .container { max-width: 1140px; }
+.projects .container { max-width: 1320px; }
 .projects .section-heading { margin-bottom: 1.75rem; }
 .projects .section-title {
     margin-bottom: 0;
@@ -619,15 +619,11 @@ main section, section { padding: 6rem 0; }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
 }
 
-@media (max-width: 1000px) {
-    .projects-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 760px) {
+@media (max-width: 980px) {
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -1828,6 +1824,11 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 
 .project-detail-body .project-date { margin: -0.6rem 0 0.9rem; font-size: 0.78rem; }
 
+/* Website / Source buttons sit right under the title in the expanded view. */
+.project-detail-links { margin: 0 0 1.4rem; }
+.project-detail-links:empty { display: none; }
+.project-detail-links + .project-note { margin: -0.8rem 0 1.4rem; }
+
 .project-detail-title {
     font-size: 1.3rem;
     font-weight: 700;
@@ -1850,6 +1851,22 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 
 .project-detail-section .project-detail-description {
     margin-bottom: 0;
+}
+
+.project-detail-lessons {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.project-detail-lessons li + li {
+    margin-top: 0.45rem;
+}
+
+.project-detail-lessons li::marker {
+    color: var(--color-accent);
 }
 
 .project-detail-subheading {

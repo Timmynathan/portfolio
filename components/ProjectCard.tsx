@@ -21,6 +21,8 @@ export function ProjectCard({
   const description = project.shortDescription ?? (Array.isArray(project.description) ? project.description[0]?.body ?? "" : project.description);
 
   const label = cardLabel(project);
+  // Zoomed images (imageScale) show a smaller part of a bigger picture, so ask for a bigger file.
+  const zoom = project.imageScale ?? 1;
 
   // Grid cards stay small: image, title, a few lines of text and the year · kind line.
   // Tech tags and links live in the detail view the card opens.
@@ -36,7 +38,8 @@ export function ProjectCard({
               src={project.image}
               alt={`${project.title} preview`}
               fill
-              sizes="(max-width: 520px) 100vw, (max-width: 760px) 50vw, 300px"
+              sizes={`(max-width: 520px) ${Math.round(100 * zoom)}vw, (max-width: 980px) ${Math.round(50 * zoom)}vw, ${Math.round(440 * zoom)}px`}
+              quality={90}
               style={{
                 objectFit: project.imageFit ?? "cover",
                 objectPosition: project.imagePosition ?? "center",
@@ -80,6 +83,7 @@ export function ProjectCard({
               alt={`${project.title} preview`}
               fill
               sizes="(max-width: 760px) 100vw, 540px"
+              quality={90}
               style={{
                 objectFit: project.imageFit ?? "cover",
                 objectPosition: project.imagePosition ?? "center",
