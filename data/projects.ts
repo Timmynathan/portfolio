@@ -32,11 +32,11 @@ export const PROJECTS: Project[] = [
     title: "Ask Your Slides",
     date: "Nov 2026 – Present",
     shortDescription:
-      "An AI study assistant that answers from each course's own lecture slides and past exam papers, citing the exact slide. Built solo and launched in 9 days; 547 students in the first month.",
+      "An AI study assistant that answers from each course's own slides and past exam papers. About 600 students use it today.",
     kind: "Agentic RAG study assistant",
     meta: "2026 · AI Agents, RAG",
     motivation:
-      "Students at Pan-Atlantic University revise from slides scattered across the university's e-learning site and from blurry phone photos of past papers. Chatbots like ChatGPT answer fluently, but they don't know what a particular lecturer taught, so students can't tell if an answer would earn marks. I built a tool that starts from the real course material, shows where every point comes from, and says plainly when the slides don't cover something. In its first month: 547 students, about 6,300 questions and 119 on the paid Finals plan.",
+      "Students at Pan-Atlantic University revise from slides scattered across the university's e-learning site and from blurry phone photos of past papers. Chatbots like ChatGPT answer fluently, but they don't know what a particular lecturer taught, so students can't tell if an answer would earn marks. I built a tool that starts from the real course material, shows where every point comes from, and says plainly when the slides don't cover something. About 600 students use it today, they've asked over 6,300 questions, and 119 are on the paid Finals plan.",
     lessons: [
       "Ship to real users early. Launching after 9 days showed problems no plan would have, like mistyped emails bouncing sign-in codes and lecturers posting slides as links instead of files.",
       "Read real answers, not just numbers. Checking answers against the slides caught mistakes tests missed, such as made-up exam claims.",
@@ -58,9 +58,9 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ["Next.js", "TypeScript", "Vercel AI SDK", "Claude", "Supabase", "pgvector", "Voyage AI", "Python"],
     mainStack: "TypeScript",
-    image: "/images/projects/askyourslides.png",
+    image: "/images/projects/askyourslides-hero.png",
     imagePosition: "top",
-    detailImage: { src: "/images/projects/askyourslides.png", width: 1440, height: 900 },
+    detailImage: { src: "/images/projects/askyourslides-hero.png", width: 1905, height: 992 },
     linkLabel: "Website",
     href: "https://askyourslides.com/",
     repos: [{ label: "Source", href: "https://github.com/Timmynathan/ask-your-slides" }],
