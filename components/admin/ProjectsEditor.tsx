@@ -216,6 +216,9 @@ function ProjectForm({
   const sections = toSections(project.description);
   const setSections = (next: ProjectDescriptionSection[]) => onChange({ ...project, description: fromSections(next) });
   const repos = project.repos ?? [];
+  const lessons = project.lessons ?? [];
+  // Kept as [] (not removed) when emptied, so the lessons written in code don't come back on load.
+  const setLessons = (next: string[]) => onChange({ ...project, lessons: next });
   const setRepos = (next: NonNullable<Project["repos"]>) => onChange(withOptional(project, "repos", next.length > 0 ? next : undefined));
   const [imageError, setImageError] = useState<string | null>(null);
 
@@ -258,7 +261,34 @@ function ProjectForm({
 
       <TextArea label="Card description" rows={3} value={project.shortDescription ?? ""} onChange={(v) => onChange(withOptional(project, "shortDescription", v))} hint="The short text on the project card." />
 
-      <h3 className="adm-subheading">Full description (expanded view)</h3>
+      <h3 className="adm-subheading">Expanded view</h3>
+      <p className="adm-hint">What people see when they click the card. Keep it short and in plain English.</p>
+      <TextArea
+        label="Motivation"
+        rows={3}
+        value={project.motivation ?? ""}
+        onChange={(v) => onChange({ ...project, motivation: v })}
+        hint="Why you built it, in two or three sentences."
+      />
+      <span className="adm-label">Lessons learned</span>
+      {lessons.map((lesson, i) => (
+        <div key={i} className="adm-repeat">
+          <TextArea label={`Lesson ${i + 1}`} rows={2} value={lesson} onChange={(v) => setLessons(replaceAt(lessons, i, v))} />
+          <RowControls
+            index={i}
+            count={lessons.length}
+            itemName={`lesson ${i + 1}`}
+            onMove={(direction) => setLessons(moveItem(lessons, i, direction))}
+            onDelete={() => setLessons(removeAt(lessons, i))}
+          />
+        </div>
+      ))}
+      <button type="button" className="adm-button adm-button-quiet" onClick={() => setLessons([...lessons, ""])}>
+        + Add lesson
+      </button>
+
+      <h3 className="adm-subheading">Longer write-up</h3>
+      <p className="adm-hint">Only shown when Motivation and Lessons learned are both empty.</p>
       {sections.map((section, i) => (
         <div key={i} className="adm-card">
           <div className="adm-repeat">

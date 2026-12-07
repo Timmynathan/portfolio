@@ -11,6 +11,10 @@ export function ProjectDetailModal({
   project: Project;
   onClose: () => void;
 }) {
+  // The short Motivation / Lessons learned write-up replaces the long description when it's filled in.
+  const lessons = (project.lessons ?? []).filter((lesson) => lesson.trim());
+  const hasStory = Boolean(project.motivation?.trim()) || lessons.length > 0;
+
   return (
     <div className="project-modal-overlay" onClick={onClose} role="presentation">
       <div
@@ -53,7 +57,26 @@ export function ProjectDetailModal({
         <div className="project-detail-body">
           <h3 className="project-detail-title">{project.title}</h3>
           {project.date && <p className="project-date">{project.date}</p>}
-          {Array.isArray(project.description) ? (
+          {hasStory ? (
+            <>
+              {project.motivation && (
+                <div className="project-detail-section">
+                  <h4 className="project-detail-subheading">Motivation</h4>
+                  <p className="project-detail-description"><RichText text={project.motivation} /></p>
+                </div>
+              )}
+              {lessons.length > 0 && (
+                <div className="project-detail-section">
+                  <h4 className="project-detail-subheading">Lessons learned</h4>
+                  <ul className="project-detail-lessons">
+                    {lessons.map((lesson, i) => (
+                      <li key={i}><RichText text={lesson} /></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          ) : Array.isArray(project.description) ? (
             project.description.map((section) => (
               <div key={section.heading} className="project-detail-section">
                 <h4 className="project-detail-subheading">{section.heading}</h4>

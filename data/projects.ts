@@ -10,6 +10,13 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "A deep learning model that detects tuberculosis from chest X-rays. Independently validated by a practising radiologist. Detection on the target population improved from 1-in-5 to 4-in-5 cases after retraining on a locally-sourced clinical dataset.",
     kind: "Medical imaging AI",
+    motivation:
+      "Tuberculosis is still a major killer in Nigeria, and many clinics don't have a radiologist on hand to read chest X-rays. I wanted to give doctors a fast, reliable second opinion.",
+    lessons: [
+      "A model that does well on public data can still fail on local patients. It caught only 1 in 5 TB cases in our target group until I retrained it on locally sourced X-rays. After that it caught 4 in 5.",
+      "Doctors need to see why the model decided. Heatmaps that show which part of the lung it looked at make the result much easier to trust.",
+      "The real test was a practising radiologist checking the results, not the accuracy number on my laptop.",
+    ],
     meta: "2025 · Machine Learning, Web Development",
     description:
       "An AI-powered tool that assists in the early detection of tuberculosis (TB) from chest X-ray images. It uses deep learning to classify scans as TB-positive or negative, improving diagnostic support and accessibility, while also ensuring model interpretability and real-world applicability by addressing challenges such as dataset variability and clinical integration.",
@@ -21,12 +28,57 @@ export const PROJECTS: Project[] = [
     repos: [{ label: "Source", href: "https://github.com/Timmynathan/tb-detection-app" }],
   },
   {
+    id: "Ask Your Slides",
+    title: "Ask Your Slides",
+    date: "Nov 2026 – Present",
+    shortDescription:
+      "An AI study assistant used by 600+ university students. Ask a question and get the answer straight from your course slides, with the exact slide shown.",
+    kind: "RAG study assistant",
+    meta: "2026 · AI Agents, RAG",
+    motivation:
+      "Students at my university kept uploading lecture slides to ChatGPT one at a time, then getting answers that didn't match what their lecturer actually taught. I built a place where every course's slides are already loaded, so you just ask. It's grown into a small startup with 600+ students and a paid plan.",
+    lessons: [
+      "Show your sources. Every answer points to the exact slide it came from, and that's the main reason students trust it.",
+      "Two kinds of search beat one. Searching by meaning and by keyword together finds the right slide far more often than either alone.",
+      "Real users find what tests miss. Reading hundreds of real answers every week showed problems like web results crowding out the slides.",
+      "Never assume the lecturer is wrong. When the AI disagreed with a slide, it was almost always the AI that had made the mistake.",
+      "Watch costs from day one. A fast, cheap model for chat and batch jobs for the heavy work keep a student product affordable.",
+      "Build what students ask for. Features like sharing past exam papers came straight from their feedback.",
+    ],
+    description: [
+      {
+        heading: "Overview",
+        body: "Ask Your Slides is an AI study assistant for Pan-Atlantic University students. Every course's lecture slides and past exam papers are already loaded, so students sign in, pick a course and ask questions. Answers come from the course's own material and cite the exact slide, with an optional web search when a question goes beyond the slides.",
+      },
+      {
+        heading: "How it works",
+        body: "A Next.js app on Vercel streams answers from Claude through the Vercel AI SDK. Slides are read by a Python ingestion pipeline (text, images described by a vision model, embeddings) and stored in Supabase, where a hybrid search combines vector similarity with full-text search to find the right slides for each question.",
+      },
+    ],
+    techStack: ["TypeScript", "Next.js", "Vercel AI SDK", "Claude", "Supabase", "pgvector", "Python"],
+    mainStack: "TypeScript",
+    image: "/images/projects/askyourslides.png",
+    imagePosition: "top",
+    detailImage: { src: "/images/projects/askyourslides.png", width: 1440, height: 900 },
+    linkLabel: "Website",
+    href: "https://askyourslides.com/",
+    repos: [{ label: "Source", href: "https://github.com/Timmynathan/ask-your-slides" }],
+  },
+  {
     id: "My Job Hunter",
     title: "My Job Hunter AI Agent",
     date: "Sep 2026",
     shortDescription:
       "A personal AI agent that hunts for Nigeria-friendly remote roles over 6 separate job boards, filtering for genuine eligibility, and scoring each posting against my CV with an LLM.",
     kind: "Job-matching AI agent",
+    motivation:
+      "Remote jobs that genuinely accept people based in Nigeria are spread across many job boards, and plenty of \"remote\" roles quietly exclude you. I was tired of checking six sites every day.",
+    lessons: [
+      "Don't trust the docs. Several job boards ignored their own search filters, so the agent fetches everything and does the filtering itself.",
+      "One broken source shouldn't stop the whole run. Each job board is fetched on its own, so if one fails the others still come through.",
+      "Free AI limits run out fast. Scoring the newest jobs first spends the budget where it matters.",
+      "Showing live progress made the tool far nicer to use, and it only took one small change to how the agent runs.",
+    ],
     meta: "2026 · AI Agents, Automation",
     description: [
       {
@@ -70,6 +122,13 @@ export const PROJECTS: Project[] = [
     // Draft — no short text was supplied for this one; tweak freely.
     shortDescription: "A full-stack e-commerce store with Paystack checkout and an admin dashboard, serving 200+ customers.",
     kind: "E-commerce store",
+    motivation:
+      "A real pasta business was taking every order by hand over WhatsApp. It needed a proper online store where customers could browse, order and pay in one place.",
+    lessons: [
+      "Real customers find problems that tests don't. Running a store for 200+ customers showed me what actually matters at checkout.",
+      "Offering both card payment and WhatsApp checkout matches how people here like to buy.",
+      "The admin dashboard matters as much as the shop, because the owner uses it every single day.",
+    ],
     meta: "2026 · Full-Stack Development, E-Commerce",
     description:
       "A full-stack e-commerce store for a registered pasta venture serving 200+ customers, featuring online ordering, Paystack payment integration, WhatsApp checkout, and Cloudinary-powered product galleries, backed by a Django REST API with an admin dashboard for managing products and orders.",
@@ -92,6 +151,14 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "An AI voice agent that answers customer support calls for a payments company",
     kind: "Voice AI support agent",
+    motivation:
+      "Most AI support bots sound confident even when they're wrong. I wanted to build a voice agent a payments company could actually trust with its customers.",
+    lessons: [
+      "Important rules belong in code, not in the prompt. If the AI gives an answer with nothing to back it up, the code replaces it with \"I can't confirm that.\"",
+      "Fewer tools make an agent faster and cheaper. Cutting it from about 110 tools to the 5 it needed took replies from 11.4 s to 7 s and cut cost by 74%.",
+      "Voice is harder than text. Speech-to-text garbles emails and reference numbers, so callers type their email and the agent asks again instead of guessing.",
+      "Silence feels broken on a call. Saying \"One moment\" when an answer takes longer than 1.2 seconds keeps the caller on the line.",
+    ],
     meta: "2026 · AI Agents, Voice AI",
     description: [
       {
@@ -139,6 +206,13 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "Describe your ideal customer in plain English and get back qualified leads with cold emails ready to send.",
     kind: "Lead research agent",
+    motivation:
+      "Finding the right companies to contact, and writing to each of them, takes sales teams hours. I wanted an agent that does the research and leaves the decisions to a person.",
+    lessons: [
+      "Make the AI show its evidence. Every \"good fit\" verdict points back to what it read on the company's own website.",
+      "Keep a human in charge. The agent only writes drafts, and nothing is sent until a person approves it.",
+      "A clear description of the ideal customer makes every later step better, so the agent sharpens that first.",
+    ],
     meta: "2026 · AI Agents, Automation",
     description:
       "Scraping Bird is an AI lead research and outreach agent built with the Claude Agent SDK. Given a plain-English objective, it refines a target customer profile, discovers real companies via Apify, reads their public websites with Firecrawl, judges fit against the criteria with evidence-backed reasoning, and drafts a 3-step cold email sequence plus a LinkedIn message, all logged to Supabase for human review. It never finds, validates, or sends anything itself, every output is a draft waiting for a person to approve.",
@@ -161,6 +235,14 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "An AI content publisher that turns a raw idea into reviewed, platform-ready content (X, LinkedIn, e.t.c)",
     kind: "AI content pipeline",
+    motivation:
+      "A marketing team's process of researching, writing, adapting posts for each platform and publishing worked well, but it was too manual to grow without losing quality.",
+    lessons: [
+      "Check every fact against its source. Claims the system can't back up are flagged instead of published.",
+      "Fix only what's broken. When a draft fails review, only the weak sections are rewritten, not the whole article.",
+      "One human sign-off in the right place beats lots of checkpoints. Nothing goes out without a reviewer's approval.",
+      "Check formatting rules in code. Posts for LinkedIn, X and email are validated, not just left to the AI.",
+    ],
     meta: "2026 · AI Agents, Automation",
     description: [
       {
@@ -202,6 +284,13 @@ export const PROJECTS: Project[] = [
     date: "Aug 2026",
     shortDescription: "An AI business proposal generator; upload docs, paste meeting notes, or speak.",
     kind: "AI proposal generator",
+    motivation:
+      "Writing a proposal after every discovery call is slow, and putting the wrong price or timeline in one is expensive.",
+    lessons: [
+      "Let AI write the words, never the promises. Price, scope and timeline are copied straight from the form, and the app checks they weren't changed.",
+      "Use the right model for the job: a stronger one for the first draft, a faster and cheaper one for small rewrites.",
+      "A second person approves every proposal before it reaches the client, so people stay in control.",
+    ],
     meta: "2026 · Full-Stack Development, AI Agents",
     description:
       "An internal tool that turns discovery call notes, voice notes, and/or any uploaded docs into a business proposal, then keeps a human in control the whole way: intake, AI drafting, per-section regeneration, a separate reviewer's approval, and client delivery, with every step logged. Claude writes prose, but never commitments such as price, scope, and timeline. They are copied verbatim from the intake form, and the app programmatically verifies they appear unmodified in the model's output rather than trusting the prompt.\n\nSonnet 5 drafts the initial proposal; Haiku 4.5 handles fast per-section regeneration.",
@@ -221,6 +310,13 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "A dashboard that pulls sales, project & hiring data from three separate systems daily and uses AI to explain what changed, replacing manual report creation.",
     kind: "AI reporting dashboard",
+    motivation:
+      "Leadership at Koya Talent had no single view of the business. Sales, projects and hiring lived in three different systems, and someone rebuilt the report by hand each time.",
+    lessons: [
+      "Never let AI do the maths. Every number is calculated in code, and the AI only explains the finished figures.",
+      "Missing data is not zero. If a source fails, the dashboard shows a clear warning instead of a reassuring \"0\".",
+      "Changing what the AI sees works better than telling it how to behave. Hiding percentages based on fewer than five records stopped it from exaggerating.",
+    ],
     meta: "2026 · Automation, AI Agents",
     description: [
       {
@@ -256,6 +352,14 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "A full-stack rental platform with voice search; describe what you want and it filters the listings.",
     kind: "Rental marketplace",
+    motivation:
+      "Finding a flexible rental in Nigeria usually means scrolling endless listings and chasing landlords. I wanted searching to feel like simply saying what you want.",
+    lessons: [
+      "Voice search is only useful if it turns speech into real filters like area, bedrooms and price.",
+      "Caching makes a big difference. Adding Redis cut the slow lookups to a database in another region.",
+      "Landlords must only ever touch their own listings, so that rule is checked on the server, not just hidden in the interface.",
+      "Meet people where they already are. Contacting landlords on WhatsApp beats a built-in chat nobody checks.",
+    ],
     meta: "2026 · Full-Stack Development",
     description:
       "A full-stack rental platform for flexible-length stays in Nigeria. Landlords create, edit, publish, and manage listings with photo uploads; guests browse and search including a voice-search flow that parses natural speech into location/bedroom/price filters — view listings on an interactive map, save favorites, and contact landlords directly via WhatsApp. Built with a FastAPI/PostgreSQL backend (Supabase for auth, storage, and the database) and a React/TypeScript frontend, with a Redis caching layer added to cut cross-region query latency and role-based access control enforced end-to-end for landlord-owned data.",
@@ -273,6 +377,13 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "Healthcare management system to keep patients, doctors, labs, and admin on the same page across a whole hospital.",
     kind: "Healthcare platform",
+    motivation:
+      "Hospitals juggle appointments, lab tests, results and bills across many people and often many systems. I wanted one place where patients, doctors, lab staff and admins all see the same thing.",
+    lessons: [
+      "Start from the roles. Four kinds of users need four different views of the same records.",
+      "Map the whole journey, from booking to lab result to bill, before building any screens.",
+      "A typed database layer catches lots of mistakes before they ever reach users.",
+    ],
     meta: "2025 · Full-Stack Development",
     description:
       "CityCare is a healthcare management system (HMS) designed to digitize and streamline clinical workflows across four user roles: Patients, Clinicians, Lab Technicians, and Administrators. It solves the coordination problem between appointment scheduling, clinical encounters, lab order processing, result verification, billing, and administrative oversight — all within a single platform.",
@@ -290,6 +401,13 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "HR management platform. Built frontend components on a team, working in an existing codebase with PR-based code review.",
     kind: "HR platform",
+    motivation:
+      "My first time working on a live product with a team, instead of building something from scratch on my own.",
+    lessons: [
+      "Read the existing code before writing new code, and match its style.",
+      "Code review is where you learn fastest, and small, focused pull requests get reviewed quickly.",
+      "Reusing the shared components keeps the whole product looking consistent.",
+    ],
     meta: "2025 · Frontend Development",
     description:
       "247HR is an all-in-one HR management platform that streamlines and automates the entire employee lifecycle from recruitment to payroll and analytics.",
@@ -302,6 +420,13 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/**
+ * Projects added in code after the admin console was in use. If the saved project list doesn't have
+ * one yet, it's added (and placed in its category) when the content loads. To take one off the site,
+ * set it to "Hidden" in the admin rather than deleting it, or remove it from this list.
+ */
+export const PROJECTS_ADDED_IN_CODE = ["Ask Your Slides"];
+
 /** Headline project, shown on its own above the category tabs. */
 export const FEATURED_PROJECT_ID = "TB DETECT";
 
@@ -310,7 +435,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   {
     title: "AI Agents & Automation",
     subtitle: "LLM-powered systems that take over repetitive operational work",
-    projectIds: ["My Job Hunter", "RelayPay", "Scraping Bird", "AI Content Publisher", "Proposally", "Opsr"],
+    projectIds: ["Ask Your Slides", "My Job Hunter", "RelayPay", "Scraping Bird", "AI Content Publisher", "Proposally", "Opsr"],
   },
   {
     title: "Full-Stack Products",

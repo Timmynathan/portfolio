@@ -9,6 +9,10 @@ export interface Project {
   /** Plain paragraph, or headed sections for a longer write-up (rendered with subheadings). */
   description: string | ProjectDescriptionSection[];
   shortDescription?: string;
+  /** Why it was built, in a few plain sentences. With `lessons`, replaces the long description in the expanded view. */
+  motivation?: string;
+  /** Short plain-English takeaways, one per item, shown as a list in the expanded view. */
+  lessons?: string[];
   /** What the project is, e.g. "Multimodal RAG" or "Voice AI agent". Shown on the card after the year. */
   kind?: string;
   /** Older "2026 · AI Agents, Voice AI" line; its part after the dot is the fallback for `kind`. */
